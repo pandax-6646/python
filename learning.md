@@ -261,7 +261,7 @@ print(s[0:5])       # 'Hello'   从 0 到 5（不含 5）
 print(s[:5])        # 'Hello'   省略 start，从头开始
 print(s[7:])        # 'Python!' 省略 stop，到结尾
 print(s[:])         # 整个字符串（副本）
-print(s[::2])       # 'Hlo yhn!' 步长为 2，按步长进行截取，取每个步长的最后一个
+print(s[::2])       # 'Hlo yhn!' 步长为 2，隔一个取一个
 print(s[::-1])      # '!nohtyP ,olleH' 步长为 -1，反转字符串！
 print(s[7:13:2])    # 'Pto'   从 7 到 13，每 2 个取一个
 ```
@@ -286,7 +286,7 @@ s[0] = "H"      # TypeError！字符串不支持修改
 
 ```python
 s = "hello"
-s = "H" + s[1:]      # "Hello"  —— 其实是创建了一个新字符串，然后对原变量进行了覆盖
+s = "H" + s[1:]      # "Hello"  —— 其实是创建了一个新字符串
 ```
 
 ### 3.4 常用方法（分类整理）
@@ -457,7 +457,7 @@ print(nums)                    # [1, 1, 3, 4, 5]
 nums.sort(reverse=True)        # 降序
 print(nums)                    # [5, 4, 3, 1, 1]
 
-new = sorted(nums)             # 返回新列表，不改原列表
+new = sorted(nums)             # 浅拷贝排序，返回新列表
 print(new)
 
 # 按自定义规则排序
@@ -481,7 +481,7 @@ for fruit in fruits:
 for i, fruit in enumerate(fruits):
     print(i, fruit)
 
-# 同时遍历两个列表(循环的次数按照最短列表)
+# 同时遍历两个列表
 names = ["小明", "小红"]
 ages = [25, 30]
 for name, age in zip(names, ages):
@@ -610,9 +610,9 @@ person = {"name": "小明", "age": 25, "city": "北京"}
 ```python
 print(person["name"])                  # 小明，键不存在会报 KeyError
 print(person.get("gender"))            # None，不存在返回 None（不报错）
-print(person.get("gender", "未知"))    # "未知"，指定默认值，如果有值则不会指定值
+print(person.get("gender", "未知"))    # "未知"，指定默认值
 
-# setdefault：键不存在时设置默认值并返回，存在的值并不改值
+# setdefault：键不存在时设置默认值并返回
 print(person.setdefault("gender", "男"))  # "男"，同时写入字典
 ```
 
@@ -815,7 +815,7 @@ range(10, 0, -1)  # 10,9,8,...,1  倒着数
 for i, fruit in enumerate(fruits):
     print(i, fruit)
 
-for i, fruit in enumerate(fruits, 1):   # 下标从 1 开始
+for i, fruit in enumerate(fruits, 1):  # 索引下标从 1 开始
     print(i, fruit)
 
 # zip：并行遍历多个列表
@@ -833,7 +833,7 @@ for fruit in sorted(fruits):
     print(fruit)
 ```
 
-> `zip` 以**最短的**列表为准，长的会被截断。
+> `zip` 以**最短的**列表为进行遍历，长的列表会被截断。
 
 ### 7.3 while 循环
 
@@ -1015,7 +1015,7 @@ def print_info(**info):
 print_info(name="小明", age=25)
 ```
 
-**参数顺序**：`def f(a, b, *args, c, **kwargs)` —— 位置参数、`*args`、命名关键字参数、`**kwargs`。
+**参数顺序**：`def f(a, b, *args, c, **kwargs)` 先填`a,b`，再装`*args`，指名要`c`，最后`**kwargs`来兜底。
 
 ### 8.3 返回值
 
@@ -1052,7 +1052,7 @@ func()      # 20
 print(x)    # 10，全局的 x 没被改
 ```
 
-想在函数内修改全局变量，用 `global`：
+想在函数内修改全局变量，用 `global`（因为隐藏了依赖，所以官方也不太推荐，建议使用【参数返回值】方式）：
 
 ```python
 count = 0
@@ -1061,7 +1061,7 @@ def increment():
     count += 1
 ```
 
-> `global` 会隐藏依赖，一般不建议滥用，代码难以追踪。优先用参数和返回值传递数据。
+> 一般不建议滥用全局变量，会让代码难以追踪。
 
 ### 8.5 lambda 匿名函数
 
@@ -1225,7 +1225,7 @@ with open("test.txt", "r", encoding="utf-8") as f:
 | `"w"` | 写入（**覆盖**原文件，不存在则创建）        |
 | `"a"` | 追加（写到末尾，不存在则创建）                    |
 | `"x"` | 独占创建（文件已存在会报错）                      |
-| `"+"` | 读写模式，如 `"r+"`、`"w+"`                   |
+| `"+"` | 读写模式，如 `"r+"`、`"w+"`（该模式下共用了一个光标，容易导致数据被覆盖，所以在不清楚`seek()`位置的情况下不建议使用）|
 | `"b"` | 二进制模式，如 `"rb"`、`"wb"`（读图片、视频） |
 
 ### 10.3 写入
@@ -1676,4 +1676,4 @@ print(dir(x))
 
 ---
 
-**教程完**。祝学习顺利
+**教程完**。祝学习顺利。
