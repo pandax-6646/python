@@ -3,7 +3,7 @@
 
 > 共 **58 道题 + 5 个综合项目**，按 5 个阶段组织。每阶段分「基础」「进阶」「挑战」三档。
 >
-> 用法建议：基础题快速过，卡住超过 15 分钟就看提示；进阶题必须独立写出来；挑战题可以查资料，但要用自己的话解释实现思路。
+> 用法建议：基础题快速过，卡住超过 15 分钟就看提示；进阶题必须独立写出来；挑战题可以查资料，但要用自己的话解释实现思路。提示默认收起，在 Markdown 预览里点击「提示」展开。
 >
 > 约定：所有题目默认不引入第三方库（除非题目明确说明）。标准库优先。
 
@@ -16,12 +16,24 @@
 **1.1 词频统计**给定 `"the quick brown fox jumps over the lazy dog the fox"`，统计每个词出现次数，按次数降序返回 `list[tuple[str, int]]`。
 
 > 验收：`[('the', 3), ('fox', 2), ...]`
-> 提示：`str.split()` + `dict.get(k, 0)` + `sorted(d.items(), key=lambda x: -x[1])`
+
+<details>
+<summary>提示</summary>
+
+`str.split()` + `dict.get(k, 0)` + `sorted(d.items(), key=lambda x: -x[1])`
+
+</details>
 
 **1.2 保序去重**写 `unique(seq)`，去重且保持原顺序。
 
 > 验收：`unique([3,1,3,2,1]) == [3,1,2]`
-> 提示：`list(dict.fromkeys(seq))`，想想为什么比 `set` 好。
+
+<details>
+<summary>提示</summary>
+
+`list(dict.fromkeys(seq))`，想想为什么比 `set` 好。
+
+</details>
 
 **1.3 嵌套 JSON 提取**
 
@@ -35,7 +47,12 @@ data = {"name": "贵州茅台", "financials": [
 
 写 `extract_roe(data) -> list[float]` 和 `average_roe(data) -> float`。
 
-> 提示：列表推导式 `[x["roe"] for x in data["financials"]]`
+<details>
+<summary>提示</summary>
+
+列表推导式 `[x["roe"] for x in data["financials"]]`
+
+</details>
 
 **1.4 安全除法**
 
@@ -45,11 +62,21 @@ data = {"name": "贵州茅台", "financials": [
 
 **1.5 格式化输出**把 `0.1966` 格式化成 `"19.66%"`，把 `1234567` 格式化成 `"1,234,567"`。
 
-> 提示：f-string 的 `:.2%` 和 `:,` 格式符。
+<details>
+<summary>提示</summary>
+
+f-string 的 `:.2%` 和 `:,` 格式符。
+
+</details>
 
 **1.6 字符串清洗**给定 `"  招商银行 600036  SH  \n"`，提取出 `("招商银行", "600036", "SH")`，去掉所有空白。
 
-> 提示：`strip()` + `split()`，一行搞定。
+<details>
+<summary>提示</summary>
+
+`strip()` + `split()`，一行搞定。
+
+</details>
 
 ### 进阶
 
@@ -59,7 +86,12 @@ data = {"name": "贵州茅台", "financials": [
 - `"600036.SH"` → `"sh600036"`
 - `"000001.SZ"` → `"sz000001"`
 
-> 提示：判断后缀，用 `startswith` 或 `in` 判断首位数字。
+<details>
+<summary>提示</summary>
+
+判断后缀，用 `startswith` 或 `in` 判断首位数字。
+
+</details>
 
 **1.8 列表推导式变换**给定 `prices = [36.5, 35.2, 38.1, 34.9]`，用**一行**列表推导式完成：
 
@@ -69,7 +101,12 @@ data = {"name": "贵州茅台", "financials": [
 
 **1.9 字典合并与计数**给定两个持仓字典 `{"600036": 5900, "000568": 200}` 和 `{"600036": 100, "300750": 500}`，合并数量（同代码相加）。
 
-> 提示：遍历 + `dict.get(k, 0)`，或看一眼 `collections.Counter`。
+<details>
+<summary>提示</summary>
+
+遍历 + `dict.get(k, 0)`，或看一眼 `collections.Counter`。
+
+</details>
 
 **1.10 集合运算**
 持仓 A = `{"600036", "000568", "300750"}`，持仓 B = `{"600036", "000858"}`。
@@ -78,11 +115,21 @@ data = {"name": "贵州茅台", "financials": [
 |  |  |
 | - | - |
 
-> 提示：`&` `|` `-` `^`。
+<details>
+<summary>提示</summary>
+
+`&` `|` `-` `^`
+
+</details>
 
 **1.11 切片操作**给定 `s = "2024-03-15"`，用切片提取年、月、日字符串，再转成整数。
 
-> 提示：`s[:4]`, `s[5:7]`, `s[8:]`。
+<details>
+<summary>提示</summary>
+
+`s[:4]`、`s[5:7]`、`s[8:]`
+
+</details>
 
 **1.12 递归遍历嵌套结构**
 写 `flatten(data)`，把任意嵌套的 `dict`/`list` 拍平成 `{"a.b.c": value}`。
@@ -92,7 +139,12 @@ flatten({"a": {"b": [{"c": 1}, {"c": 2}]}})
 # {"a.b.0.c": 1, "a.b.1.c": 2}
 ```
 
-> 提示：`isinstance(x, dict)` 判断后递归。AI 项目里处理模型返回的嵌套 JSON 常用。
+<details>
+<summary>提示</summary>
+
+`isinstance(x, dict)` 判断后递归。AI 项目里处理模型返回的嵌套 JSON 常用。
+
+</details>
 
 ### 挑战
 
@@ -102,7 +154,12 @@ flatten({"a": {"b": [{"c": 1}, {"c": 2}]}})
 
 **1.14 CSV 数据清洗**给定一段 CSV 文本（字符串），列包括 `date,code,price,volume`，其中部分行 price 为空或非法。写函数返回清洗后的 list of dict，跳过非法行并记录被跳过的行数。
 
-> 提示：`csv.DictReader(io.StringIO(text))`，`float()` 用 try/except 包住。
+<details>
+<summary>提示</summary>
+
+`csv.DictReader(io.StringIO(text))`，`float()` 用 try/except 包住。
+
+</details>
 
 ---
 
@@ -137,7 +194,12 @@ def fetch(code: str, retries: int = 3): ...
 def call_api(): ...
 ```
 
-> 提示：三层嵌套函数。这是 AI 应用调用不稳定模型 API 的必备模式。
+<details>
+<summary>提示</summary>
+
+三层嵌套函数。这是 AI 应用调用不稳定模型 API 的必备模式。
+
+</details>
 
 **2.6 生成器管道**
 写三个生成器：`read_lines(path)` → `filter_errors(lines)` → `parse_json(lines)`，用管道方式串联，处理大体积日志文件。
@@ -212,7 +274,12 @@ df = pd.DataFrame({
 
 **3.5 分组聚合**给定股票 DataFrame（列：`industry`、`code`、`market_cap`），按行业分组，统计每组数量和市值总和，按总市值降序。
 
-> 提示：`groupby("industry").agg(...)`。
+<details>
+<summary>提示</summary>
+
+`groupby("industry").agg(...)`
+
+</details>
 
 **3.6 缺失值处理**
 给定含 `None` 和 `NaN` 的 DataFrame，分别用「前向填充」「均值填充」「删除」三种策略处理，比较结果。
@@ -222,17 +289,32 @@ df = pd.DataFrame({
 
 **3.8 请求限流**写 `fetch_all(urls, max_concurrent=3)`，用信号量限制并发数，避免被 API 限流。同步版用 `threading.Semaphore`。
 
-> 提示：AI API 都有 QPS 限制，这是刚需。
+<details>
+<summary>提示</summary>
+
+AI API 都有 QPS 限制，这是刚需。
+
+</details>
 
 **3.9 时间序列重采样**给定日线价格 DataFrame（date 为 DatetimeIndex），重采样成月线，取每月最后一天收盘价。
 
-> 提示：`df.resample("ME").last()`。
+<details>
+<summary>提示</summary>
+
+`df.resample("ME").last()`
+
+</details>
 
 ### 挑战
 
 **3.10 财报指标批量提取**给定一段真实财报文本（自己找一段贴进来），用正则提取：营业收入、净利润、ROE、每股收益。返回 dict。
 
-> 提示：`re.search(r"营业收入[：:]\s*([\d.]+)\s*亿", text)`。
+<details>
+<summary>提示</summary>
+
+`re.search(r"营业收入[：:]\s*([\d.]+)\s*亿", text)`
+
+</details>
 
 **3.11 多数据源合并**
 从两个 API（或本地 JSON 文件）分别获取「基础信息」和「财务数据」，按股票代码合并成一张完整表，处理某个源缺失的情况。
