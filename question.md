@@ -24,6 +24,43 @@
 
 </details>
 
+<details>
+<summary>答案</summary>
+
+```python
+text = "the quick brown fox jumps over the lazy dog the fox"
+obj = {}
+for strItem in text.split(" "):
+    if obj.get(strItem):
+        obj[strItem] += 1
+    else:
+        obj[strItem] = 1
+
+new_obj = sorted(obj.items(), key=lambda x: x[1], reverse=True)
+
+
+
+# 优化版本
+text = "the quick brown fox jumps over the lazy dog the fox"
+counts = {}
+
+for word in text.split():
+    counts[word] = counts.get(word, 0) + 1
+
+new_counts = sorted(counts.items(), key=lambda x: x[1], reverse=True)
+
+
+
+# 进阶写法
+from collections import Counter
+
+text = "the quick brown fox jumps over the lazy dog the fox"
+result = Counter(text.split()).most_common()
+print(result)
+```
+
+</details>
+
 **1.2 保序去重**写 `unique(seq)`，去重且保持原顺序。
 
 > 验收：`unique([3,1,3,2,1]) == [3,1,2]`
@@ -32,6 +69,30 @@
 <summary>提示</summary>
 
 `list(dict.fromkeys(seq))`，想想为什么比 `set` 好。
+
+</details>
+
+<details>
+<summary>答案</summary>
+
+```python
+seq = [3, 1, 2, 1, 3, 2]
+
+def unique(seq):
+    result = []
+    seen = set()
+    for item in seq:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+
+    return result
+
+
+# 进阶写法
+seq = [3, 1, 2, 1, 3, 2]
+unique = list(dict.fromkeys(seq))
+```
 
 </details>
 
